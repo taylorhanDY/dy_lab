@@ -156,7 +156,7 @@ const STD=[
   ['3','Rules of the City of New York, Title 15, Chapter 23, Appendix A-1','Current online text','Sanitary to storm: 2 ft vertical.'],
   ['4','FAA AC 150/5370-10H','12/21/2018','No clearance between utilities. Cover under airfield pavement only.']]]
 ];
-const stdTable=()=>'<div class="stdsm">'+STD.map(g=>`<div><b>${g[0]}</b><ol>${g[1].map(r=>`<li>${r[1]}</li>`).join('')}</ol></div>`).join('')+'</div><p class="stdnote">NESC is a paid code; Rule 320B was checked through a published quotation.</p>';
+const stdTable=()=>'<div class="stdsm">'+STD.map(g=>`<div><b>${g[0]}</b><ol>${g[1].map(r=>`<li>${r[1]}</li>`).join('')}</ol></div>`).join('')+'</div>';
 const $=s=>document.querySelector(s);
 const hl=t=>t.replace(/\b(preferred, not mandatory|no value given|no vertical value is given|Ask the Port Authority)\b/gi,'<mark>$1</mark>');
 const key=(a,b)=>ORD.indexOf(a)<=ORD.indexOf(b)?a+'-'+b:b+'-'+a;
