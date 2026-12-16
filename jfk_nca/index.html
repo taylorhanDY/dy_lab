@@ -77,12 +77,12 @@ dialog .vf a{font-weight:600;color:var(--ink)}
 <h2>Matrix</h2>
 <div id="mx"></div>
 <div id="legend"></div>
-<p class="key"><b>H</b> = horizontal, between parallel runs. <b>V</b> = vertical, at a crossing. Outside face to outside face. <mark>Every value is a minimum.</mark> The same values apply airside and landside. <span class="noprint">Click a cell to jump to its rule. Click a reference to open its source.</span></p>
+<p class="key"><b>H</b> = horizontal, between parallel runs. <b>V</b> = vertical, at a crossing. Outside face to outside face. <mark>Every value is a minimum.</mark> The same values apply airside and landside. <b>*</b> = standard practice (rule of thumb), not covered by the listed standards; see rule 7. <span class="noprint">Click a cell to jump to its rule. Click a reference to open its source.</span></p>
 
 <h2>Rules</h2>
 <div id="rules"></div>
-<p class="rnote" id="r-none"><b>Note.</b> No standard gives a clearance between two utilities of the same type (two sewers, two parallel water mains, two communications ductbanks, or two power ductbanks that are not a feeder and its alternate), or between a sanitary and a storm sewer running in parallel.</p>
-<p class="foot">Prepared 12/14/2026.</p>
+<p class="rnote" id="r-none"><b>Note.</b> No value was found, in the listed standards or in standard practice, between two storm sewers, two communications ductbanks, or two power ductbanks that are not a feeder and its alternate.</p>
+<p class="foot">Prepared 12/16/2026.</p>
 </main>
 <dialog id="dlg">
   <div class="vh"><div><h3 id="vt"></h3><div class="m" id="vm"></div></div><button class="x" id="vx">Close</button></div>
@@ -94,7 +94,7 @@ const DOCS={"cdg": {"file": "PANYNJ-Civil-Design-Guidelines.pdf", "title": "PANY
 const N={E:'Electrical',C:'Communications',SS:'Sanitary',ST:'Storm',W:'Water'}, ORD=['E','C','SS','ST','W'];
 const M={'E-E':['20 ft','','PANYNJ, feeder and its alternate','e-e'],'E-C':['12 in','12 in','PANYNJ','e-c'],'E-SS':['6 in','6 in','PANYNJ','d-p'],'E-ST':['6 in','6 in','PANYNJ','d-p'],'E-W':['6 in','6 in','PANYNJ','d-p'],
 'C-C':['','','','none'],'C-SS':['6 in','6 in','PANYNJ','d-p'],'C-ST':['6 in','6 in','PANYNJ','d-p'],'C-W':['6 in','6 in','PANYNJ','d-p'],
-'SS-SS':['','','','none'],'SS-ST':['','2 ft','New York City rule','s-s'],'SS-W':['10 ft','18 in','Ten States Standards','w-s'],'ST-ST':['','','','none'],'ST-W':['10 ft','18 in','Ten States Standards','w-s'],'W-W':['','6 in','PANYNJ','w-x']};
+'SS-SS':['3 ft*','12 in*','Standard practice','sp'],'SS-ST':['3 ft*','2 ft','H: standard practice. V: New York City rule','s-s'],'SS-W':['10 ft','18 in','Ten States Standards','w-s'],'ST-ST':['','','','none'],'ST-W':['10 ft','18 in','Ten States Standards','w-s'],'W-W':['3 ft*','6 in','H: standard practice. V: PANYNJ','sp']};
 const R=[
  {id:'w-s',t:'Water main and sanitary sewer or storm sewer',h:'10 ft',v:'18 in',by:'Ten States Standards, which PANYNJ names as "State Board of Health requirements"',
   f:{a:'sewer',b:'W',la:'Sanitary or storm sewer',lb:'Water main',top:'Water main',bot:'Sewer',tk:'W',bk:'sewer'},
@@ -116,10 +116,14 @@ const R=[
   f:{top:'Pipe or obstruction',bot:'Water main',tk:'pipe',bk:'W'},
   n:['Crossing: 6 in of sand between the outside of the water main and the outside of the other pipe or structure (PANYNJ Detail 030.021).','The bends of the water main start 1 ft away from the outside of the other pipe.','If the gap is less than 6 in, a special detail with closed-cell polyurethane foam is required.','If the other pipe is a sanitary or storm sewer, rule 1 applies instead (18 in).','If the other utility is a ductbank, rule 2 gives the same 6 in.'],
   c:['cd-030021','cdg-water-obstr']},
- {id:'s-s',t:'Sanitary sewer and storm sewer',h:'none',v:'2 ft',by:'Rules of the City of New York (priority 3). PANYNJ and Ten States give no value for this pair.',
-  f:{top:'Storm sewer',bot:'Sanitary sewer',tk:'ST',bk:'SS'},
-  n:['Crossing: 2 ft, measured from the inside bottom (invert) of the storm sewer down to the inside top of the sanitary sewer. The storm sewer is the upper pipe.','Exception: at a street intersection where no building connections join the sewers, 6 in between the outside of the two pipes.','Parallel: no value given. See the note below the rules.','The 2 ft comes from a New York City rule for privately built sewers. PANYNJ and Ten States give no value for this pair. Ask the Port Authority to confirm the rule applies at JFK.'],
-  c:['nyc-a1']}
+ {id:'s-s',t:'Sanitary sewer and storm sewer',h:'3 ft*',v:'2 ft',by:'V: Rules of the City of New York (priority 3). PANYNJ and Ten States give no value for this pair. H: standard practice (rule of thumb), not covered by the listed standards.',
+  f:{a:'SS',b:'ST',la:'Sanitary sewer',lb:'Storm sewer',top:'Storm sewer',bot:'Sanitary sewer',tk:'ST',bk:'SS'},
+  n:['Crossing: 2 ft, measured from the inside bottom (invert) of the storm sewer down to the inside top of the sanitary sewer. The storm sewer is the upper pipe.','Exception: at a street intersection where no building connections join the sewers, 6 in between the outside of the two pipes.','Parallel: no listed standard gives a value. Standard practice is 3 ft; see rule 7.','The 2 ft comes from a New York City rule for privately built sewers. PANYNJ and Ten States give no value for this pair. Ask the Port Authority to confirm the rule applies at JFK.'],
+  c:['nyc-a1']},
+ {id:'sp',t:'Pairs with no value in the listed standards: standard practice',h:'3 ft*',v:'12 in*',by:'Standard practice (rule of thumb). Not covered by PANYNJ or by any other listed standard.',
+  f:{a:'pipe',b:'pipe',la:'Pipe',lb:'Pipe',top:'Pipe',bot:'Pipe',tk:'pipe',bk:'pipe'},
+  n:['Two sanitary sewers. Parallel: 3 ft. Crossing: 12 in.','Sanitary sewer and storm sewer. Parallel: 3 ft. Crossing: rule 6 applies.','Two water mains. Parallel: 3 ft. Crossing: rule 5 applies.','The 3 ft gives access for construction and maintenance. It is for pipes with 3 ft of cover. For deeper pipes, add 1 ft of separation for each additional foot of depth.','Measured from outside of pipe to outside of pipe.'],
+  c:[],ref:'None. These values are standard practice, not taken from a standard.'}
 ];
 const ICON={
  E:'<path d="M2 -7L-4 1H0L-2 7L4 -1H0Z" fill="#111"/>',
@@ -167,7 +171,7 @@ ORD.forEach((r,i)=>{h+=`<tr><th class="r">${N[r]}</th>`;ORD.forEach((c,j)=>{if(j
   const m=M[key(r,c)];h+=`<td><button data-r="${m[3]}" aria-label="${N[r]} to ${N[c]}">${(m[0]||m[1])?`<div class="hv"><i>H</i>${m[0]||'none'}</div><div class="hv"><i>V</i>${m[1]||'none'}</div><div class="by">${m[2]}</div>`:'<div class="nov">No value given</div>'}</button></td>`});h+='</tr>'});
 $('#mx').innerHTML=h+'</table>';$('#legend').innerHTML=legend();$('#std').innerHTML=stdTable();
 const full=id=>{const c=CITES[id];return `${DOCS[c.doc].title}, ${c.sec}${c.url?' (online)':', page '+c.page}`};
-$('#rules').innerHTML=R.map((r,i)=>`<div class="rule" id="r-${r.id}"><div class="top"><h3>${i+1}. ${r.t}</h3><div class="val"><span><i>H</i>${r.h}</span><span><i>V</i>${r.v}</span></div></div><div class="body" ${r.f?'':'style="grid-template-columns:1fr!important"'}>${r.f?`<div class="fig">${fig(r)}</div>`:''}<div class="txt"><h4>Requirement</h4><ul>${r.n.map(x=>`<li>${hl(x)}</li>`).join('')}</ul><h4>Basis</h4>${r.by}<h4>References</h4><div class="refs">${r.c.map(id=>`<button class="cite" data-c="${id}">${full(id)}</button>`).join('<br>')}</div></div></div></div>`).join('');
+$('#rules').innerHTML=R.map((r,i)=>`<div class="rule" id="r-${r.id}"><div class="top"><h3>${i+1}. ${r.t}</h3><div class="val"><span><i>H</i>${r.h}</span><span><i>V</i>${r.v}</span></div></div><div class="body" ${r.f?'':'style="grid-template-columns:1fr!important"'}>${r.f?`<div class="fig">${fig(r)}</div>`:''}<div class="txt"><h4>Requirement</h4><ul>${r.n.map(x=>`<li>${hl(x)}</li>`).join('')}</ul><h4>Basis</h4>${r.by}<h4>References</h4><div class="refs">${r.c.length?r.c.map(id=>`<button class="cite" data-c="${id}">${full(id)}</button>`).join('<br>'):r.ref}</div></div></div></div>`).join('');
 function show(id){const c=CITES[id],d=DOCS[c.doc],im=IMGS[id];
   $('#vt').textContent=c.title;$('#vm').textContent=`${d.title}, ${d.ver}. ${c.sec}${c.url?'':', PDF page '+c.page}`;
   $('#vb').innerHTML=im?`<img src="${im.src}" width="${im.w}" height="${im.h}" alt="Highlighted passage">`:`<div style="padding:18px;background:#fff;font-size:15px"><mark style="font-weight:400">${c.text}</mark><p style="font-size:13px;color:#777">Summary of the passage. This source is a web page, not a PDF, so there is no local highlighted copy.</p></div>`;
