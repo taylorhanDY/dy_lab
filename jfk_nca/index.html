@@ -81,8 +81,7 @@ dialog .vf a{font-weight:600;color:var(--ink)}
 
 <h2>Rules</h2>
 <div id="rules"></div>
-<p class="rnote" id="r-none"><b>Note.</b> No value was found, in the listed standards or in standard practice, between two storm sewers, two communications ductbanks, or two power ductbanks that are not a feeder and its alternate.</p>
-<p class="foot">Prepared 12/16/2026.</p>
+<p class="foot">Cover depths and area-specific rules are in the complete version. Latest update 12/16/2026.</p>
 </main>
 <dialog id="dlg">
   <div class="vh"><div><h3 id="vt"></h3><div class="m" id="vm"></div></div><button class="x" id="vx">Close</button></div>
@@ -110,7 +109,7 @@ const R=[
   c:['ed-arr','edg-comm','edg-mh-sep','nesc-320b']},
  {id:'e-e',t:'Power ductbank of a feeder and power ductbank of its alternate (backup) feeder',h:'20 ft',v:'none',by:'PANYNJ',
   f:{a:'E',b:'E',la:'Feeder A',lb:'Alternate feeder'},
-  n:['Applies only to this case: one ductbank carries a medium-voltage feeder and the other carries the alternate (backup) feeder for the same load.','Parallel: 20 ft between the edges of the two ductbanks. They end in separate manholes.','The 20 ft may be reduced to 10 ft only if the Port Authority approves and a 1 in steel plate is installed 6 in above both ductbanks.','Crossing: no vertical value is given.','Two power ductbanks that are not a feeder and its alternate: no value given. See the note below the rules.'],
+  n:['Applies only to this case: one ductbank carries a medium-voltage feeder and the other carries the alternate (backup) feeder for the same load.','Parallel: 20 ft between the edges of the two ductbanks. They end in separate manholes.','The 20 ft may be reduced to 10 ft only if the Port Authority approves and a 1 in steel plate is installed 6 in above both ductbanks.','Crossing: no vertical value is given.','Two power ductbanks that are not a feeder and its alternate: no value given.'],
   c:['edg-322','edg-20ft']},
  {id:'w-x',t:'Water main crossing a pipe or structure that is not a sewer',h:'none',v:'6 in',by:'PANYNJ',
   f:{top:'Pipe or obstruction',bot:'Water main',tk:'pipe',bk:'W'},
@@ -178,7 +177,7 @@ function show(id){const c=CITES[id],d=DOCS[c.doc],im=IMGS[id];
   $('#vf').innerHTML=c.url?`<a href="${c.url}" target="_blank" rel="noopener">Open the source online</a> and go to ${c.sec}.`:(d.ext?`<a href="${d.ext}#page=${c.page}" target="_blank" rel="noopener">Open the PDF on the PANYNJ website at page ${c.page}</a>. This file is not hosted here.`:`<a href="standards/${d.file}#page=${c.page}" target="_blank">Open the PDF at page ${c.page}</a>. The passage is highlighted there.`);
   $('#dlg').showModal();$('#vb').scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]'),c=e.target.closest('button.cite');
-  if(b){document.querySelectorAll('.rule.on,.rnote.on').forEach(x=>x.classList.remove('on'));const t=$('#r-'+b.dataset.r);t.classList.add('on');t.scrollIntoView({block:'start',behavior:'smooth'})}
+  if(b){document.querySelectorAll('.rule.on,.rnote.on').forEach(x=>x.classList.remove('on'));const t=$('#r-'+b.dataset.r);if(!t)return;t.classList.add('on');t.scrollIntoView({block:'start',behavior:'smooth'})}
   else if(c)show(c.dataset.c); else if(e.target.id==='vx'||e.target.id==='dlg')$('#dlg').close()});
 </script>
 </body>
